@@ -9,7 +9,7 @@ use PSX\Schema\Attribute\Description;
 use PSX\Schema\Attribute\Discriminator;
 
 #[Description('Form base element')]
-#[Discriminator('type')]
+#[Discriminator('element')]
 #[DerivedType(FormElementAction::class, 'action')]
 #[DerivedType(FormElementAgent::class, 'agent')]
 #[DerivedType(FormElementCheckbox::class, 'checkbox')]

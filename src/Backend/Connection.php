@@ -5,7 +5,6 @@ declare(strict_types = 1);
 namespace Fusio\Model\Backend;
 
 use PSX\Schema\Attribute\Description;
-use PSX\Schema\Attribute\Key;
 
 #[Description('This object represents a connection to an external system like i.e. a database, message-queue or client-sdk')]
 class Connection implements \JsonSerializable, \PSX\Record\RecordableInterface
@@ -18,9 +17,8 @@ class Connection implements \JsonSerializable, \PSX\Record\RecordableInterface
     protected ?string $name = null;
     #[Description('Underlying class of this connection which returns a configured client connection i.e. database, message-queue or client-sdk')]
     protected ?string $class = null;
-    #[Key('oauth2')]
     #[Description('Indicates whether it is possible to start an OAuth2 authorization code flow on this connection')]
-    protected ?bool $oauth = null;
+    protected ?bool $oauth2 = null;
     #[Description('Contains the connection specific configuration')]
     protected ?ConnectionConfig $config = null;
     #[Description('Use this parameter to attach key-value data')]
@@ -57,13 +55,13 @@ class Connection implements \JsonSerializable, \PSX\Record\RecordableInterface
     {
         return $this->class;
     }
-    public function setOauth(?bool $oauth): void
+    public function setOauth2(?bool $oauth2): void
     {
-        $this->oauth = $oauth;
+        $this->oauth2 = $oauth2;
     }
-    public function getOauth(): ?bool
+    public function getOauth2(): ?bool
     {
-        return $this->oauth;
+        return $this->oauth2;
     }
     public function setConfig(?ConnectionConfig $config): void
     {
@@ -92,7 +90,7 @@ class Connection implements \JsonSerializable, \PSX\Record\RecordableInterface
         $record->put('id', $this->id);
         $record->put('name', $this->name);
         $record->put('class', $this->class);
-        $record->put('oauth2', $this->oauth);
+        $record->put('oauth2', $this->oauth2);
         $record->put('config', $this->config);
         $record->put('metadata', $this->metadata);
         return $record;
