@@ -75,7 +75,7 @@
       "description": "Form base element",
       "type": "struct",
       "base": true,
-      "discriminator": "type",
+      "discriminator": "element",
       "mapping": {
         "Form_Element_Action": "action",
         "Form_Element_Agent": "agent",
