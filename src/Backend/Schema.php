@@ -17,7 +17,7 @@ class Schema implements \JsonSerializable, \PSX\Record\RecordableInterface
     protected ?int $status = null;
     #[Description('Unique name of the object')]
     protected ?string $name = null;
-    #[Description('The TypeSchema specification to describe a JSON payload')]
+    #[Description('The specification to describe a JSON payload, either a TypeSchema specification or a list of types which is converted into a TypeSchema')]
     protected ?SchemaSource $source = null;
     #[Description('Use this parameter to attach key-value data')]
     protected ?\Fusio\Model\Common\Metadata $metadata = null;
