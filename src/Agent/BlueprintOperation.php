@@ -13,6 +13,8 @@ class BlueprintOperation implements \JsonSerializable, \PSX\Record\RecordableInt
     protected ?string $name = null;
     #[Description('Indicates whether the operation is publicly accessible')]
     protected ?bool $public = null;
+    #[Description('The scope which is required to call a non-public operation, all operations of a resource share the same scope')]
+    protected ?string $scope = null;
     #[Description('A description of the operation purpose and functionality')]
     protected ?string $description = null;
     #[Description('The HTTP verb assigned to this operation (e.g., GET, POST)')]
@@ -47,6 +49,14 @@ class BlueprintOperation implements \JsonSerializable, \PSX\Record\RecordableInt
     public function getPublic(): ?bool
     {
         return $this->public;
+    }
+    public function setScope(?string $scope): void
+    {
+        $this->scope = $scope;
+    }
+    public function getScope(): ?string
+    {
+        return $this->scope;
     }
     public function setDescription(?string $description): void
     {
@@ -127,6 +137,7 @@ class BlueprintOperation implements \JsonSerializable, \PSX\Record\RecordableInt
         $record = new \PSX\Record\Record();
         $record->put('name', $this->name);
         $record->put('public', $this->public);
+        $record->put('scope', $this->scope);
         $record->put('description', $this->description);
         $record->put('httpMethod', $this->httpMethod);
         $record->put('httpPath', $this->httpPath);
