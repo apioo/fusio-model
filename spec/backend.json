@@ -1577,7 +1577,7 @@
           "type": "integer"
         },
         "uiSchema": {
-          "description": "Optional an UI schema to dynamically describe this form",
+          "description": "Optional a JSON Forms UI schema (https://jsonforms.io/docs/uischema) which describes the layout and the controls of this form i.e. {\"type\": \"VerticalLayout\", \"elements\": [{\"type\": \"Control\", \"scope\": \"#/properties/title\"}]}. The scope of a control references a property of the JSON schema which is generated from the incoming schema of the target operation. The form app of Fusio renders this format, the value is not validated so it is also possible to use a different format for a custom frontend app",
           "type": "any"
         },
         "metadata": {
