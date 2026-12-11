@@ -186,6 +186,10 @@
           "description": "Indicates whether the operation is publicly accessible",
           "type": "boolean"
         },
+        "scope": {
+          "description": "The scope which is required to call a non-public operation, all operations of a resource share the same scope",
+          "type": "string"
+        },
         "description": {
           "description": "A description of the operation purpose and functionality",
           "type": "string"
