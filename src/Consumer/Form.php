@@ -21,7 +21,7 @@ class Form implements \JsonSerializable, \PSX\Record\RecordableInterface
     protected ?string $method = null;
     #[Description('JSON Schema validating form structure and data inputs')]
     protected mixed $jsonSchema = null;
-    #[Description('UI schema defining control layout and widget presentation options')]
+    #[Description('A JSON Forms UI schema (https://jsonforms.io/docs/uischema) which describes the layout and the controls of this form i.e. {"type": "VerticalLayout", "elements": [{"type": "Control", "scope": "#/properties/title"}]}. The scope of a control references a property of the provided jsonSchema. The form app of Fusio renders this format, a custom frontend app can also use a different format')]
     protected mixed $uiSchema = null;
     #[Description('Custom metadata key-value mapping')]
     protected ?\Fusio\Model\Common\Metadata $metadata = null;
